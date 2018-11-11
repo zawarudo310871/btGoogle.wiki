@@ -1,0 +1,14 @@
+According to Software Design Pattern, we will reuse the example design in our class diagram in order to improve code readability.
+At front-end:
+First, we want to make it an app that can be installed in smartphones, so our UI will design by using android to make a Graphic user interface with a start button and a textbox that user can input the keyword.
+And next we need a class (ViewControl) that fetch the content from the user input, then transport to the rear-end. In the front-end. We still need a mediator pattern that can mediate each class since we’ll design with many class, each class don’t need to communicate by themselves, but by this mediator class. Through making the mediator pattern, objects no longer communicate directly with each other, and can reduce coupling too.
+At rear-end:
+At rear-end, we’ll have three direction: Business Logic Layer、Business Object and Data Access. Business Logic Layer involves: Façade、AbstractCommand、SearchKeywordCommand、HTMLHandler. Business Logic Layer means that the process of receiving user input data to start business process. In our design, the actual activity is when user input the keyword and the weight he/she wants for each word, and we’ll start to calculate and find the best matched result from our rank websites. In order to achieve this process, these class are needed. 
+Façade pattern is a port that connect front and rear end make the system less coupling. Singleton pattern is also involved in, since our process has only one input, only need to focus on one objects at a time, and don’t need to new an object, just take the input data as object. When Façade receive the input, it should pass it to the command class.
+AbstractCommand is an interface that collects the abstract method which will be defined in the SearchKeywordCommand. And SearchKeywordCommand will act according to the content fetched by HTMLHandler.
+HTMLHandler accounts for fetching the content in the website by taking URL from the Node.
+Next is about the Business Object, it contains Data Access and BoManager.
+Business Object is a part that typically holds the whole attributes in the class, concrete activities are finished in the Business Logic Layer.
+We use the Tree structure as our data structure, tree stores our ranking websites and can call the Node.
+A Node contains a website, has ancestors and children. Each node has three attributes: name、sum(score)、URL. Node can call the HTMLHandler to find the website and store it into its children. Keywords list is also in this class which can be used to calculate the sum of weighted attributes.
+Keyword has three attributes: count、name、weight, and a method that can compute a single keyword. Last, BoManager is used to record the node’s ancestor and children, and be called by the command to get the Tree structure.
